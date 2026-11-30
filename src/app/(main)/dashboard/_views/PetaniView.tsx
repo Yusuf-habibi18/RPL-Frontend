@@ -110,7 +110,7 @@ export async function PetaniView({ user, lahanId }: { user: PenggunaAktif; lahan
             {salam()}, {namaDepan} · {formatHari(new Date())}
           </p>
           <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">
-            Lahan <span className="bg-[linear-gradient(90deg,#16834A,#20B66A,#84CC16)] bg-clip-text text-transparent">Saya</span>
+            My <span className="bg-[linear-gradient(90deg,#16834A,#20B66A,#84CC16)] bg-clip-text text-transparent">Lahan</span>
           </h1>
           <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
             <MapPin className="size-4 text-primary" aria-hidden />
