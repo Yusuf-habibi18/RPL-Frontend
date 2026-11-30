@@ -59,6 +59,7 @@ function Chip({ href, warna, children, className }: { href: string; warna: strin
 function Metrik({
   ikon,
   label,
+  labelPendek,
   nilai,
   satuan,
   ambang,
@@ -66,16 +67,25 @@ function Metrik({
 }: {
   ikon: ReactNode;
   label: string;
+  /** Label untuk layar sempit (HP) bila label lengkap tidak muat. */
+  labelPendek?: string;
   nilai: number | null;
   satuan: string;
   ambang?: { min: number; maks: number };
   langgar: boolean;
 }) {
   return (
-    <div className="rounded-xl border border-line bg-bg/50 px-3 py-2.5">
-      <p className="flex items-center gap-1.5 text-xs text-muted [&>svg]:size-3.5">
+    <div className="min-w-0 rounded-xl border border-line bg-bg/50 px-2 py-2 sm:px-3 sm:py-2.5">
+      <p className="flex min-w-0 items-center gap-1 truncate text-[11px] text-muted sm:gap-1.5 sm:text-xs [&>svg]:size-3.5 [&>svg]:shrink-0">
         {ikon}
-        {label}
+        {labelPendek ? (
+          <>
+            <span className="sm:hidden">{labelPendek}</span>
+            <span className="hidden sm:inline">{label}</span>
+          </>
+        ) : (
+          label
+        )}
       </p>
       <p className={cn("mt-0.5 text-lg font-bold num", langgar && "text-danger")}>
         {nilai === null ? "–" : formatAngka(nilai, satuan === "" ? 2 : 1)}
@@ -183,6 +193,7 @@ export function PanelSaranLahan({
         <Metrik
           ikon={<Droplets />}
           label="Kelembapan"
+          labelPendek="Lembap"
           nilai={b?.kelembapanTanah ?? null}
           satuan="%"
           ambang={ambang("KELEMBAPAN_TANAH")}

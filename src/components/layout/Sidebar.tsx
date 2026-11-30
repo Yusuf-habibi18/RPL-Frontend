@@ -99,20 +99,21 @@ export function SidebarContent({ user, onNavigate }: { user: PenggunaShell; onNa
 }
 
 /**
- * Sidebar desktop: rel ikon melayang (kaca). Menu aktif = kotak hijau gelap dengan ikon lime berpendar.
+ * Sidebar: rel ikon melayang (kaca). Menu aktif = kotak hijau gelap dengan ikon lime berpendar.
  * Label pendek tetap ditulis di bawah ikon agar mudah dipahami (bukan hanya ikon).
+ * Tampil di semua ukuran layar ("desktop ringkas"): di HP versi ramping 60 px, mulai lg 84 px.
  */
 export function Sidebar({ user }: { user: PenggunaShell }) {
   const pathname = usePathname();
   const menu = menuUntuk(user.peran);
   return (
-    <aside className="glass fixed inset-y-3 left-3 z-30 hidden w-[84px] flex-col items-center rounded-[28px] py-4 lg:flex">
-      <Link href="/dashboard" aria-label="Agri-Analytics, ke dashboard" className="mb-4">
-        <LogoMark className="size-11" />
+    <aside className="glass fixed inset-y-2 left-2 z-30 flex w-[60px] flex-col items-center rounded-[22px] py-3 lg:inset-y-3 lg:left-3 lg:w-[84px] lg:rounded-[28px] lg:py-4">
+      <Link href="/dashboard" aria-label="Agri-Analytics, ke dashboard" className="mb-3 lg:mb-4">
+        <LogoMark className="size-9 lg:size-11" />
       </Link>
-      <span className="mb-3 h-px w-10 bg-line" aria-hidden />
+      <span className="mb-2 h-px w-8 bg-line lg:mb-3 lg:w-10" aria-hidden />
 
-      <nav aria-label="Navigasi utama" className="flex w-full flex-1 flex-col items-center gap-1 overflow-y-auto px-2">
+      <nav aria-label="Navigasi utama" className="flex w-full flex-1 flex-col items-center gap-1 overflow-y-auto px-1 lg:px-2">
         {menu.map(({ href, label, ringkas, ikon: Ikon }) => {
           const on = aktifPada(pathname, href);
           return (
@@ -122,13 +123,13 @@ export function Sidebar({ user }: { user: PenggunaShell }) {
               aria-current={on ? "page" : undefined}
               title={label}
               className={cn(
-                "group flex w-full flex-col items-center gap-1 rounded-2xl py-1.5 text-[10.5px] font-semibold transition-colors",
+                "group flex w-full flex-col items-center gap-1 rounded-2xl py-1.5 text-[9.5px] font-semibold transition-colors lg:text-[10.5px]",
                 on ? "text-fg" : "text-muted hover:text-fg",
               )}
             >
               <span
                 className={cn(
-                  "relative grid size-11 place-items-center rounded-2xl transition-all duration-300",
+                  "relative grid size-10 place-items-center rounded-2xl transition-all duration-300 lg:size-11",
                   on
                     ? "bg-sidebar text-lime shadow-[0_10px_22px_-10px_rgb(18_59_40/0.9)]"
                     : "group-hover:-translate-y-0.5 group-hover:bg-soft group-hover:text-primary",
@@ -145,7 +146,7 @@ export function Sidebar({ user }: { user: PenggunaShell }) {
 
       <div className="mt-3 flex flex-col items-center gap-2">
         <span
-          className="grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-emerald to-lime text-sm font-bold text-sidebar"
+          className="grid size-9 place-items-center rounded-2xl bg-gradient-to-br from-emerald to-lime text-xs font-bold text-sidebar lg:size-10 lg:text-sm"
           title={`${user.nama} · ${user.konteks ?? LABEL_PERAN[user.peran]}`}
         >
           {inisial(user.nama)}

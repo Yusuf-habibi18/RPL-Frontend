@@ -39,8 +39,8 @@ Semua **43 akun petani** (`petani1@agri.local` … `petani43@agri.local`) bisa d
 - **Tanam & Panen**: ilustrasi perjalanan menuju panen, prediksi tanggal dan hasil panen, riwayat musim.
 - **Kelompok Tani** (ketua), **Laporan**, dan **Administrasi** (admin).
 
-Di ponsel, halaman ditata selebar layar laptop (1024 px) lalu diperkecil agar pas layar, jadi tampilannya
-sama persis dengan di laptop. Cubit layar untuk memperbesar bagian tertentu.
+Di ponsel dipakai tata letak **desktop ringkas**: sidebar ikon, topbar, kartu, dan ilustrasi sama dengan
+desktop dengan tulisan berukuran normal; hanya bagian yang di desktop berdampingan yang disusun atas-bawah.
 
 ## Perbedaan dengan aplikasi lengkap
 

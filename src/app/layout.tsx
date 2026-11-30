@@ -12,16 +12,14 @@ export const metadata: Metadata = {
 };
 
 /**
- * Versi demo: halaman selalu ditata selebar layar laptop (1024 px, batas terkecil tata letak laptop). Di HP, browser memperkecil
- * tampilan agar pas layar (seperti mode "Situs desktop"), jadi susunannya sama persis dengan laptop;
- * pengguna bisa mencubit untuk memperbesar.
+ * Lebar mengikuti layar perangkat. Di HP dipakai tata letak "desktop ringkas": sidebar ikon, topbar,
+ * dan kartu sama dengan desktop dengan tulisan berukuran normal; bagian yang di desktop berdampingan
+ * disusun atas-bawah.
  */
 export const viewport: Viewport = {
   themeColor: "#080F1F",
-  width: 1024,
-  // Tanpa initial-scale: Next.js menambahkan initial-scale=1 secara bawaan, yang membuat HP
-  // menampilkan potongan kiri selebar layar alih-alih memperkecil seluruh halaman.
-  initialScale: undefined,
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

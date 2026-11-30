@@ -33,10 +33,10 @@ export function Topbar({
 
   return (
     <header className="sticky top-0 z-20 border-b border-white/70 bg-white/55 backdrop-blur-xl">
-      <div className="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="flex h-16 items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
         <button
           onClick={onMenu}
-          className="grid size-10 place-items-center rounded-xl text-muted hover:bg-soft hover:text-fg lg:hidden"
+          className="hidden"
           aria-label="Buka menu"
         >
           <Menu className="size-5" />

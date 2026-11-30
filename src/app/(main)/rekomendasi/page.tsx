@@ -61,8 +61,8 @@ export default async function RekomendasiPage({
           className="w-full sm:w-auto"
           aktif={jenis}
           tabs={[
-            { kunci: "SIRAM", label: "Penyiraman", href: href("SIRAM", kunciStatus), jumlah: jumlah.SIRAM.menunggu, ikon: Droplets },
-            { kunci: "PUPUK", label: "Pemupukan", href: href("PUPUK", kunciStatus), jumlah: jumlah.PUPUK.menunggu, ikon: FlaskConical },
+            { kunci: "SIRAM", label: "Penyiraman", pendek: "Siram", href: href("SIRAM", kunciStatus), jumlah: jumlah.SIRAM.menunggu, ikon: Droplets },
+            { kunci: "PUPUK", label: "Pemupukan", pendek: "Pupuk", href: href("PUPUK", kunciStatus), jumlah: jumlah.PUPUK.menunggu, ikon: FlaskConical },
           ]}
         />
         <SegmenLinks

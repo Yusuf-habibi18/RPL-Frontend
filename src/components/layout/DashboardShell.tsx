@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { MobileNavigation } from "@/components/layout/MobileNavigation";
+import type { ReactNode } from "react";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Topbar } from "@/components/layout/Topbar";
 import { ToastProvider } from "@/components/ui/Toast";
@@ -25,7 +24,7 @@ export interface PeringatanShell {
   waktuLabel: string;
 }
 
-/** Kerangka dashboard: sidebar (desktop), topbar, konten, navigasi bawah & laci (ponsel). */
+/** Kerangka dashboard: sidebar ikon (semua ukuran layar, ramping di HP), topbar, konten. */
 export function DashboardShell({
   user,
   peringatan,
@@ -39,8 +38,6 @@ export function DashboardShell({
   tanggal: string;
   children: ReactNode;
 }) {
-  const [drawerOpen, setDrawerOpen] = useState(false);
-
   return (
     <ToastProvider>
       <a
@@ -50,19 +47,18 @@ export function DashboardShell({
         Lewati ke konten
       </a>
       <Sidebar user={user} />
-      <div className="relative lg:pl-25">
+      <div className="relative pl-[68px] lg:pl-25">
         <Topbar
           user={user}
           peringatan={peringatan}
           jumlahPeringatan={jumlahPeringatan}
           tanggal={tanggal}
-          onMenu={() => setDrawerOpen(true)}
+          onMenu={() => {}}
         />
-        <main id="konten" className="relative mx-auto w-full max-w-[1400px] px-4 pb-28 pt-6 sm:px-6 lg:px-8 lg:pb-10">
+        <main id="konten" className="relative mx-auto w-full max-w-[1400px] px-3 pb-10 pt-5 sm:px-6 lg:px-8 lg:pt-6">
           {children}
         </main>
       </div>
-      <MobileNavigation user={user} drawerOpen={drawerOpen} setDrawerOpen={setDrawerOpen} />
     </ToastProvider>
   );
 }

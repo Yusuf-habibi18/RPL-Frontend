@@ -125,13 +125,13 @@ export async function PetaniView({ user, lahanId }: { user: PenggunaAktif; lahan
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="glass flex items-center gap-1 rounded-full p-1 text-sm" aria-label="Rekomendasi">
-            <span className="inline-flex items-center gap-2 rounded-full bg-primary px-3.5 py-1.5 font-semibold text-white">
+          <div className="glass flex items-center gap-1 rounded-full p-1 text-[13px] sm:text-sm" aria-label="Rekomendasi">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-2.5 py-1.5 font-semibold text-white sm:gap-2 sm:px-3.5">
               <CircleCheck className="size-4" aria-hidden />
               Dikerjakan
               <span className="rounded-full bg-white/20 px-2 text-xs num">{d.dikerjakan}</span>
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-semibold">
+            <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 font-semibold sm:gap-2 sm:px-3.5">
               <Clock className="size-4 text-warning" aria-hidden />
               Menunggu
               <span className="rounded-full bg-soft px-2 text-xs num">{d.rekomendasi.length}</span>
