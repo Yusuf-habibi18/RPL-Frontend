@@ -12,13 +12,13 @@ export const metadata: Metadata = {
 };
 
 /**
- * Versi demo: halaman selalu ditata selebar layar laptop (1280 px). Di HP, browser memperkecil
+ * Versi demo: halaman selalu ditata selebar layar laptop (1024 px, batas terkecil tata letak laptop). Di HP, browser memperkecil
  * tampilan agar pas layar (seperti mode "Situs desktop"), jadi susunannya sama persis dengan laptop;
  * pengguna bisa mencubit untuk memperbesar.
  */
 export const viewport: Viewport = {
   themeColor: "#080F1F",
-  width: 1280,
+  width: 1024,
   // Tanpa initial-scale: Next.js menambahkan initial-scale=1 secara bawaan, yang membuat HP
   // menampilkan potongan kiri selebar layar alih-alih memperkecil seluruh halaman.
   initialScale: undefined,
