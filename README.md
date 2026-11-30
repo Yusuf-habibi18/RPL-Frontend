@@ -20,10 +20,12 @@ npm run dev        # buka http://localhost:3000
 ```
 
 Di halaman login, pilih salah satu akun demo lalu tekan **Masuk** (kata sandi tidak diperiksa).
+Semua **43 akun petani** (`petani1@agri.local` … `petani43@agri.local`) bisa dipilih lewat daftar
+"Atau pilih akun petani lain".
 
 | Akun | Peran | Yang bisa dilihat |
 |---|---|---|
-| petani1@agri.local | Petani (Ahmad Kurniawan, Subang) | Dashboard lahan, monitoring sensor, saran siram & pupuk, tanam & panen, laporan |
+| petani1@agri.local … petani43@agri.local | Petani (mis. petani1 = Ahmad Kurniawan, Subang) | Dashboard lahan, monitoring sensor, saran siram & pupuk, tanam & panen, laporan |
 | ketua@agri.local | Ketua Kelompok Tani Sri Makmur 1 | Lahan anggota, jadwal panen kelompok, monitoring, laporan |
 | dinas@agri.local | Dinas Pertanian Jawa Barat | Analitik wilayah, prakiraan panen, laporan |
 | admin@agri.local | Admin sistem | Pengguna, sensor, ambang batas, aturan rekomendasi |
@@ -37,7 +39,8 @@ Di halaman login, pilih salah satu akun demo lalu tekan **Masuk** (kata sandi ti
 - **Tanam & Panen**: ilustrasi perjalanan menuju panen, prediksi tanggal dan hasil panen, riwayat musim.
 - **Kelompok Tani** (ketua), **Laporan**, dan **Administrasi** (admin).
 
-Tampilan dibuat responsif: di ponsel, navigasi pindah ke bilah bawah dan ilustrasi ikut mengecil.
+Di ponsel, halaman ditata selebar layar laptop (1280 px) lalu diperkecil agar pas layar, jadi tampilannya
+sama persis dengan di laptop. Cubit layar untuk memperbesar bagian tertentu.
 
 ## Perbedaan dengan aplikasi lengkap
 
@@ -60,7 +63,7 @@ Next.js 15 (App Router, Server Components) · TypeScript · Tailwind CSS 4 · Re
 src/
   app/              halaman (login, dashboard, monitoring, rekomendasi, tanam-panen, kelompok, laporan, admin)
   components/       layout, kartu dashboard, ilustrasi & visual (viz/), grafik, komponen UI
-  data-contoh/      data contoh JSON per akun demo + riwayat sensor
+  data-contoh/      data contoh per akun demo (modul .ts berisi JSON) + riwayat sensor
   lib/demo.ts       pemuat data contoh & akun demo
   lib/data/         fungsi data (versi demo: membaca data contoh)
   lib/actions/      aksi form (versi demo: tidak menyimpan)

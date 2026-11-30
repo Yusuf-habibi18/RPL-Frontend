@@ -2,6 +2,7 @@ import { BellRing, Droplets, Sprout } from "lucide-react";
 import { FieldBackdrop } from "@/components/layout/FieldBackdrop";
 import { Logo } from "@/components/layout/Logo";
 import { LeafHologram } from "@/components/viz/LeafHologram";
+import { daftarPetaniDemo } from "@/lib/demo";
 import { LoginForm } from "./LoginForm";
 
 export const metadata = { title: "Masuk" };
@@ -58,7 +59,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <div className="panel corner-ticks rounded-2xl p-6 sm:p-8">
             <h2 className="text-2xl font-bold tracking-tight">Masuk</h2>
             <p className="mb-6 mt-1 text-sm text-muted">Versi demo tanpa database: pilih salah satu akun demo di bawah, lalu tekan Masuk.</p>
-            <LoginForm tujuan={next} tampilkanDemo />
+            <LoginForm tujuan={next} tampilkanDemo akunPetani={daftarPetaniDemo()} />
           </div>
           <p className="mt-6 text-center text-xs text-muted">Data contoh hasil simulasi, bukan data lahan sungguhan.</p>
         </div>

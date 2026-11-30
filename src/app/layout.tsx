@@ -11,10 +11,17 @@ export const metadata: Metadata = {
   description: "Platform smart farming: monitoring lahan, peringatan dini, dan rekomendasi budidaya berbasis sensor.",
 };
 
+/**
+ * Versi demo: halaman selalu ditata selebar layar laptop (1280 px). Di HP, browser memperkecil
+ * tampilan agar pas layar (seperti mode "Situs desktop"), jadi susunannya sama persis dengan laptop;
+ * pengguna bisa mencubit untuk memperbesar.
+ */
 export const viewport: Viewport = {
   themeColor: "#080F1F",
-  width: "device-width",
-  initialScale: 1,
+  width: 1280,
+  // Tanpa initial-scale: Next.js menambahkan initial-scale=1 secara bawaan, yang membuat HP
+  // menampilkan potongan kiri selebar layar alih-alih memperkecil seluruh halaman.
+  initialScale: undefined,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

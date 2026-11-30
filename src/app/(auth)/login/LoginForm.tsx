@@ -3,7 +3,7 @@
 import { Eye, EyeOff, LogIn, OctagonAlert } from "lucide-react";
 import { useActionState, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { Field, Input } from "@/components/ui/Field";
+import { Field, Input, Select } from "@/components/ui/Field";
 import { login, type StatusLogin } from "@/lib/actions/auth";
 
 const AKUN_DEMO = [
@@ -13,7 +13,16 @@ const AKUN_DEMO = [
   { email: "admin@agri.local", peran: "Admin" },
 ];
 
-export function LoginForm({ tujuan, tampilkanDemo }: { tujuan?: string; tampilkanDemo: boolean }) {
+/** `akunPetani`: semua akun petani demo, dipilih lewat daftar di bawah tombol akun demo. */
+export function LoginForm({
+  tujuan,
+  tampilkanDemo,
+  akunPetani = [],
+}: {
+  tujuan?: string;
+  tampilkanDemo: boolean;
+  akunPetani?: { email: string; nama: string; lahan: number }[];
+}) {
   const [state, aksi, pending] = useActionState<StatusLogin, FormData>(login, {});
   const [lihat, setLihat] = useState(false);
   const [email, setEmail] = useState(state.email ?? "");
@@ -89,6 +98,29 @@ export function LoginForm({ tujuan, tampilkanDemo }: { tujuan?: string; tampilka
               </button>
             ))}
           </div>
+          {akunPetani.length > 0 && (
+            <>
+              <label htmlFor="pilih-petani" className="mt-3 block text-xs font-semibold uppercase tracking-wide text-muted">
+                Atau pilih akun petani lain ({akunPetani.length} petani)
+              </label>
+              <Select
+                id="pilih-petani"
+                className="mt-1.5"
+                value={akunPetani.some((a) => a.email === email) ? email : ""}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setPassword("password123");
+                }}
+              >
+                <option value="">Pilih petani…</option>
+                {akunPetani.map((a) => (
+                  <option key={a.email} value={a.email}>
+                    {a.nama} · {a.lahan} lahan ({a.email})
+                  </option>
+                ))}
+              </Select>
+            </>
+          )}
         </div>
       )}
     </div>

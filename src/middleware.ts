@@ -9,11 +9,17 @@ import type { Peran } from "@/types";
  * Cookie hanya berisi kunci akun demo; data pengguna diambil dari data contoh di server.
  */
 const NAMA_COOKIE_DEMO = "agri_demo";
-const PERAN_AKUN: Record<string, Peran> = { petani: "PETANI", ketua: "KETUA_KELOMPOK", dinas: "DINAS", admin: "ADMIN" };
+const PERAN_AKUN: Record<string, Peran> = { ketua: "KETUA_KELOMPOK", dinas: "DINAS", admin: "ADMIN" };
+
+/** Peran dari kunci akun demo: "petani1" … "petaniN", "ketua", "dinas", "admin". Keberadaan akun dicek ulang di server. */
+function peranDariKunci(kunci: string | undefined): Peran | undefined {
+  if (!kunci) return undefined;
+  return /^petani\d{1,3}$/.test(kunci) ? "PETANI" : PERAN_AKUN[kunci];
+}
 
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
-  const peran = PERAN_AKUN[req.cookies.get(NAMA_COOKIE_DEMO)?.value ?? ""];
+  const peran = peranDariKunci(req.cookies.get(NAMA_COOKIE_DEMO)?.value);
 
   if (pathname === "/login") {
     if (req.nextUrl.searchParams.has("keluar")) {
