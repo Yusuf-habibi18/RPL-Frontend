@@ -12,14 +12,15 @@ export const metadata: Metadata = {
 };
 
 /**
- * Lebar mengikuti layar perangkat. Di HP dipakai tata letak "desktop ringkas": sidebar ikon, topbar,
- * dan kartu sama dengan desktop dengan tulisan berukuran normal; bagian yang di desktop berdampingan
- * disusun atas-bawah.
+ * "Desktop penuh, bisa digeser": halaman selalu ditata selebar laptop (1280 px) sehingga tata letaknya
+ * 100% sama dengan desktop. Di HP halaman dibuka dengan zoom 75% agar tulisan nyaman dibaca; halaman
+ * lebih lebar dari layar, jadi digeser kiri-kanan (atau dicubit untuk melihat seluruhnya).
+ * Di laptop/desktop, browser mengabaikan pengaturan ini.
  */
 export const viewport: Viewport = {
   themeColor: "#080F1F",
-  width: "device-width",
-  initialScale: 1,
+  width: 1280,
+  initialScale: 0.75,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
